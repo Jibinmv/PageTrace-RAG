@@ -1,0 +1,353 @@
+[
+  {
+    "report": "benchmark-20261226-173054-828942.json",
+    "questions": 50,
+    "checked": 40,
+    "abstentions": 10,
+    "correct": 50,
+    "pdfs": 5,
+    "pages": 20,
+    "verified_citations": [
+      {
+        "row": 1,
+        "file": "Orchard.pdf",
+        "page": 1,
+        "sha256": "7bcbb206f24848bb0cdff7d3ef663819fa4c2a5ae93ba57027a74000ccc468dc",
+        "quote": "The orchard trial began on 12 March 2023."
+      },
+      {
+        "row": 2,
+        "file": "Orchard.pdf",
+        "page": 1,
+        "sha256": "7bcbb206f24848bb0cdff7d3ef663819fa4c2a5ae93ba57027a74000ccc468dc",
+        "quote": "The orchard trial was led by Mira Patel."
+      },
+      {
+        "row": 3,
+        "file": "Orchard.pdf",
+        "page": 2,
+        "sha256": "7bcbb206f24848bb0cdff7d3ef663819fa4c2a5ae93ba57027a74000ccc468dc",
+        "quote": "The irrigation system reduced water use by 28 percent."
+      },
+      {
+        "row": 4,
+        "file": "Orchard.pdf",
+        "page": 2,
+        "sha256": "7bcbb206f24848bb0cdff7d3ef663819fa4c2a5ae93ba57027a74000ccc468dc",
+        "quote": "Moisture sensors were installed at a depth of 15 centimeters."
+      },
+      {
+        "row": 5,
+        "file": "Orchard.pdf",
+        "page": 3,
+        "sha256": "7bcbb206f24848bb0cdff7d3ef663819fa4c2a5ae93ba57027a74000ccc468dc",
+        "quote": "The orchard team sampled 48 apple trees."
+      },
+      {
+        "row": 6,
+        "file": "Orchard.pdf",
+        "page": 3,
+        "sha256": "7bcbb206f24848bb0cdff7d3ef663819fa4c2a5ae93ba57027a74000ccc468dc",
+        "quote": "The orchard harvest was stored in refrigerated bins."
+      },
+      {
+        "row": 7,
+        "file": "Orchard.pdf",
+        "page": 4,
+        "sha256": "7bcbb206f24848bb0cdff7d3ef663819fa4c2a5ae93ba57027a74000ccc468dc",
+        "quote": "The orchard team found that mulching reduced soil erosion."
+      },
+      {
+        "row": 8,
+        "file": "Orchard.pdf",
+        "page": 4,
+        "sha256": "7bcbb206f24848bb0cdff7d3ef663819fa4c2a5ae93ba57027a74000ccc468dc",
+        "quote": "Inspectors check the irrigation valves every three weeks."
+      },
+      {
+        "row": 9,
+        "file": "Transit.pdf",
+        "page": 1,
+        "sha256": "dafbe6025bea3087b7125902fbcb82028f8679ee0ba3e60456fc252b22eda8ad",
+        "quote": "The electric bus service opened on 6 July 2022."
+      },
+      {
+        "row": 10,
+        "file": "Transit.pdf",
+        "page": 1,
+        "sha256": "dafbe6025bea3087b7125902fbcb82028f8679ee0ba3e60456fc252b22eda8ad",
+        "quote": "The bus fleet contains 36 electric vehicles."
+      },
+      {
+        "row": 11,
+        "file": "Transit.pdf",
+        "page": 2,
+        "sha256": "dafbe6025bea3087b7125902fbcb82028f8679ee0ba3e60456fc252b22eda8ad",
+        "quote": "The charging depot is located at North Quay."
+      },
+      {
+        "row": 12,
+        "file": "Transit.pdf",
+        "page": 2,
+        "sha256": "dafbe6025bea3087b7125902fbcb82028f8679ee0ba3e60456fc252b22eda8ad",
+        "quote": "A full battery charge takes 95 minutes."
+      },
+      {
+        "row": 13,
+        "file": "Transit.pdf",
+        "page": 3,
+        "sha256": "dafbe6025bea3087b7125902fbcb82028f8679ee0ba3e60456fc252b22eda8ad",
+        "quote": "The downtown route carries 820 passengers per day."
+      },
+      {
+        "row": 14,
+        "file": "Transit.pdf",
+        "page": 3,
+        "sha256": "dafbe6025bea3087b7125902fbcb82028f8679ee0ba3e60456fc252b22eda8ad",
+        "quote": "The weekend bus fare is 4 dollars."
+      },
+      {
+        "row": 15,
+        "file": "Transit.pdf",
+        "page": 4,
+        "sha256": "dafbe6025bea3087b7125902fbcb82028f8679ee0ba3e60456fc252b22eda8ad",
+        "quote": "Transit inspectors examine the brakes every month."
+      },
+      {
+        "row": 16,
+        "file": "Transit.pdf",
+        "page": 4,
+        "sha256": "dafbe6025bea3087b7125902fbcb82028f8679ee0ba3e60456fc252b22eda8ad",
+        "quote": "The bus operator introduced ramps to improve wheelchair access."
+      },
+      {
+        "row": 17,
+        "file": "Reef.pdf",
+        "page": 1,
+        "sha256": "481ae9c6d58ad1ac2425fb5faf45e7b99128d7e0d164cf277d74948ae0f18b84",
+        "quote": "Marine biologist Leon Chen directed the reef survey."
+      },
+      {
+        "row": 18,
+        "file": "Reef.pdf",
+        "page": 1,
+        "sha256": "481ae9c6d58ad1ac2425fb5faf45e7b99128d7e0d164cf277d74948ae0f18b84",
+        "quote": "The reef survey ended on 9 October 2021."
+      },
+      {
+        "row": 19,
+        "file": "Reef.pdf",
+        "page": 2,
+        "sha256": "481ae9c6d58ad1ac2425fb5faf45e7b99128d7e0d164cf277d74948ae0f18b84",
+        "quote": "Divers measured coral cover at 18 monitoring stations."
+      },
+      {
+        "row": 20,
+        "file": "Reef.pdf",
+        "page": 2,
+        "sha256": "481ae9c6d58ad1ac2425fb5faf45e7b99128d7e0d164cf277d74948ae0f18b84",
+        "quote": "The research vessel collected seawater samples at sunrise."
+      },
+      {
+        "row": 21,
+        "file": "Reef.pdf",
+        "page": 3,
+        "sha256": "481ae9c6d58ad1ac2425fb5faf45e7b99128d7e0d164cf277d74948ae0f18b84",
+        "quote": "Average sea temperature rose by 1.4 degrees Celsius."
+      },
+      {
+        "row": 22,
+        "file": "Reef.pdf",
+        "page": 3,
+        "sha256": "481ae9c6d58ad1ac2425fb5faf45e7b99128d7e0d164cf277d74948ae0f18b84",
+        "quote": "Coral bleaching affected 23 percent of the colonies."
+      },
+      {
+        "row": 23,
+        "file": "Reef.pdf",
+        "page": 4,
+        "sha256": "481ae9c6d58ad1ac2425fb5faf45e7b99128d7e0d164cf277d74948ae0f18b84",
+        "quote": "Underwater cameras tracked the movement of reef fish."
+      },
+      {
+        "row": 24,
+        "file": "Reef.pdf",
+        "page": 4,
+        "sha256": "481ae9c6d58ad1ac2425fb5faf45e7b99128d7e0d164cf277d74948ae0f18b84",
+        "quote": "The reef team recommended restricting boat traffic near spawning sites."
+      },
+      {
+        "row": 25,
+        "file": "Library.pdf",
+        "page": 1,
+        "sha256": "64132071c628a5c77a0589fbff3a6d53105989253a9db08f2a3a506468b121c5",
+        "quote": "The community library reopened on 3 May 2024."
+      },
+      {
+        "row": 26,
+        "file": "Library.pdf",
+        "page": 1,
+        "sha256": "64132071c628a5c77a0589fbff3a6d53105989253a9db08f2a3a506468b121c5",
+        "quote": "The library archive holds 8400 photographs."
+      },
+      {
+        "row": 27,
+        "file": "Library.pdf",
+        "page": 2,
+        "sha256": "64132071c628a5c77a0589fbff3a6d53105989253a9db08f2a3a506468b121c5",
+        "quote": "The lending period for printed books is 21 days."
+      },
+      {
+        "row": 28,
+        "file": "Library.pdf",
+        "page": 2,
+        "sha256": "64132071c628a5c77a0589fbff3a6d53105989253a9db08f2a3a506468b121c5",
+        "quote": "Library members can borrow six books at once."
+      },
+      {
+        "row": 29,
+        "file": "Library.pdf",
+        "page": 3,
+        "sha256": "64132071c628a5c77a0589fbff3a6d53105989253a9db08f2a3a506468b121c5",
+        "quote": "The digital preservation team stores backup copies in Oslo."
+      },
+      {
+        "row": 30,
+        "file": "Library.pdf",
+        "page": 3,
+        "sha256": "64132071c628a5c77a0589fbff3a6d53105989253a9db08f2a3a506468b121c5",
+        "quote": "The preservation team verifies archive checksums every Friday."
+      },
+      {
+        "row": 31,
+        "file": "Library.pdf",
+        "page": 4,
+        "sha256": "64132071c628a5c77a0589fbff3a6d53105989253a9db08f2a3a506468b121c5",
+        "quote": "The reading room uses acoustic panels to reduce noise."
+      },
+      {
+        "row": 32,
+        "file": "Library.pdf",
+        "page": 4,
+        "sha256": "64132071c628a5c77a0589fbff3a6d53105989253a9db08f2a3a506468b121c5",
+        "quote": "The library increased its annual acquisitions budget by 12 percent."
+      },
+      {
+        "row": 33,
+        "file": "Energy.pdf",
+        "page": 1,
+        "sha256": "331f8c6936b19a64857a0072bf0ac88b67755d6c1f221e8d2a96fc4606fdde2e",
+        "quote": "The wind farm began operations in September 2020."
+      },
+      {
+        "row": 34,
+        "file": "Energy.pdf",
+        "page": 1,
+        "sha256": "331f8c6936b19a64857a0072bf0ac88b67755d6c1f221e8d2a96fc4606fdde2e",
+        "quote": "The wind farm operates 24 turbines."
+      },
+      {
+        "row": 35,
+        "file": "Energy.pdf",
+        "page": 2,
+        "sha256": "331f8c6936b19a64857a0072bf0ac88b67755d6c1f221e8d2a96fc4606fdde2e",
+        "quote": "The turbine towers are 86 meters tall."
+      },
+      {
+        "row": 36,
+        "file": "Energy.pdf",
+        "page": 2,
+        "sha256": "331f8c6936b19a64857a0072bf0ac88b67755d6c1f221e8d2a96fc4606fdde2e",
+        "quote": "The turbine maintenance contract expires on 30 June 2028."
+      },
+      {
+        "row": 37,
+        "file": "Energy.pdf",
+        "page": 3,
+        "sha256": "331f8c6936b19a64857a0072bf0ac88b67755d6c1f221e8d2a96fc4606fdde2e",
+        "quote": "The solar array has a rated capacity of 750 kilowatts."
+      },
+      {
+        "row": 38,
+        "file": "Energy.pdf",
+        "page": 3,
+        "sha256": "331f8c6936b19a64857a0072bf0ac88b67755d6c1f221e8d2a96fc4606fdde2e",
+        "quote": "The solar panels face south to maximize winter production."
+      },
+      {
+        "row": 39,
+        "file": "Energy.pdf",
+        "page": 4,
+        "sha256": "331f8c6936b19a64857a0072bf0ac88b67755d6c1f221e8d2a96fc4606fdde2e",
+        "quote": "The battery storage facility is located in East Harbor."
+      },
+      {
+        "row": 40,
+        "file": "Energy.pdf",
+        "page": 4,
+        "sha256": "331f8c6936b19a64857a0072bf0ac88b67755d6c1f221e8d2a96fc4606fdde2e",
+        "quote": "The energy audit recommended replacing inefficient pumps."
+      }
+    ]
+  },
+  {
+    "report": "benchmark-20261226-173123-623203.json",
+    "questions": 15,
+    "checked": 7,
+    "abstentions": 8,
+    "correct": 12,
+    "pdfs": 5,
+    "pages": 6,
+    "verified_citations": [
+      {
+        "row": 2,
+        "file": "Orchard.pdf",
+        "page": 2,
+        "sha256": "ed34e131508985d5485d37623e9adcf2e785ed91a92c047dc925a1dee1cf0e63",
+        "quote": "The irrigation system reduced water use by 28 percent."
+      },
+      {
+        "row": 3,
+        "file": "Transit.pdf",
+        "page": 3,
+        "sha256": "ed8d85dffc6ab24fc806bd42a2db131d0900c262b9aa098d5d848e9e674e6d1b",
+        "quote": "The downtown route carries 820 passengers per day."
+      },
+      {
+        "row": 6,
+        "file": "Reef.pdf",
+        "page": 1,
+        "sha256": "30021cd8452b99cb3895bc320c53c36b3b6c921673c515286b4aca140cb01aaa",
+        "quote": "Marine biologist Leon Chen directed the reef survey."
+      },
+      {
+        "row": 7,
+        "file": "Library.pdf",
+        "page": 2,
+        "sha256": "ce59cecac92f028fa7112d5f83e16b7099a2fcbb77c09be4add1a23e86d78387",
+        "quote": "The lending period for printed books is 21 days."
+      },
+      {
+        "row": 8,
+        "file": "Library.pdf",
+        "page": 3,
+        "sha256": "ce59cecac92f028fa7112d5f83e16b7099a2fcbb77c09be4add1a23e86d78387",
+        "quote": "The digital preservation team stores backup copies in Oslo."
+      },
+      {
+        "row": 9,
+        "file": "Energy.pdf",
+        "page": 2,
+        "sha256": "ef2cb0967f741287aaded57211b0d47d76490362752c70c034f1df62d56e8ea5",
+        "quote": "The turbine maintenance contract expires on 30 June 2028."
+      },
+      {
+        "row": 10,
+        "file": "Energy.pdf",
+        "page": 2,
+        "sha256": "ef2cb0967f741287aaded57211b0d47d76490362752c70c034f1df62d56e8ea5",
+        "quote": "The turbine towers are 86 meters tall."
+      }
+    ]
+  }
+]

@@ -1,0 +1,101 @@
+/* Streamlit sets the color scheme on both its sidebar and main viewport. */
+.stApp {
+  --ink:light-dark(#192137,#f2f3fa);
+  --soft:light-dark(#657087,#aeb7ce);
+  --accent:light-dark(#5545ce,#b4abff);
+  --card:light-dark(#fff,#1a1e2d);
+  --edge:light-dark(#e2e5ef,#31384c);
+  --lilac:light-dark(#eeecff,#312c54);
+  --green:light-dark(#127654,#68dfad);
+  --mint:light-dark(#e1f7ef,#143b36);
+  --amber:light-dark(#b0650b,#ffc069);
+}
+.stMain .stMainBlockContainer {padding:3.25rem clamp(1.25rem,4vw,4.4rem) 4rem;max-width:1420px}
+.stApp [data-testid="stHeader"] {background:transparent;height:2.8rem}
+.stApp h1,.stApp h2,.stApp h3 {letter-spacing:-.035em;font-weight:660}
+.stApp h1{font-size:2rem;padding:0;line-height:1.25}
+.stApp h2{font-size:1.44rem;padding:0}
+.stApp h3{font-size:1.13rem;padding:0 0 .35rem}
+.heading p,.st-key-welcome p {margin:.3rem 0 .5rem;color:var(--soft);line-height:1.55;font-size:.95rem}
+.stApp button p {font-weight:550}
+.stApp [data-testid="stBaseButton-primary"] {background:#5d4dde;border-color:#5d4dde;color:white}
+.stApp [data-testid="stBaseButton-primary"]:hover {background:#4f3fcd;border-color:#4f3fcd}
+.stApp [data-testid="stSidebar"] {border-right:1px solid var(--edge)}
+.stApp [data-testid="stSidebarUserContent"] {padding:1rem 1.15rem}
+.stApp [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {gap:.33rem}
+.stApp [data-testid="stSidebarUserContent"] button {
+ justify-content:flex-start;min-height:43px;border:0;box-shadow:none;
+ padding:.6rem .95rem;gap:.8rem;color:var(--soft);background:none
+}
+.stApp [data-testid="stSidebarUserContent"] button p {font-size:.96rem}
+.stApp [data-testid="stSidebarUserContent"] button:hover {color:var(--accent);background:var(--lilac)}
+.stApp [data-testid="stSidebarUserContent"] button[kind="primary"] {color:var(--accent);background:var(--lilac)}
+.brand {display:flex;align-items:center;gap:.78rem;font-size:1.67rem;font-weight:750;letter-spacing:-.05em;padding:0 .6rem .85rem}
+.navlabel {font-size:.7rem;color:var(--soft);font-weight:650;text-transform:uppercase;letter-spacing:.12em;margin:1.4rem .9rem .45rem}
+.sidefoot {border-top:1px solid var(--edge);padding-top:1rem;margin-top:2.4rem;font-size:.84rem;color:var(--soft)}
+.sidefoot b{color:var(--ink);font-size:.91rem}
+.stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:.4rem 0}
+.stat,.st-key-status,.st-key-recent,.panel {
+ background:var(--card);border:1px solid var(--edge);box-shadow:0 2px 3px #19213704;border-radius:15px
+}
+.docrow {display:flex;align-items:center;gap:1rem;padding:1rem;font-size:.94rem;overflow-wrap:anywhere}
+.docrow+.docrow {border-top:1px solid var(--edge)}
+.docrow b {font-weight:600}
+.chip {margin-left:auto;background:var(--mint);color:var(--green);font-size:.79rem;padding:.25rem .6rem;border-radius:12px;font-weight:600}
+.stat {display:flex;align-items:center;gap:.9rem;padding:1.24rem}
+.stat .symbol,.docrow .symbol,.chip{flex-shrink:0}
+.stat>div,.docrow>div,.activity>div,.system>span{min-width:0;overflow-wrap:anywhere}
+.metriclabel {font-size:.9rem;font-weight:500;color:var(--soft)}
+.stat strong {font-size:1.84rem;display:block;line-height:1.22;margin-top:4px;letter-spacing:-.045em;font-weight:650}
+.symbol {font:400 1.4rem/1 "Material Symbols Rounded";display:inline-grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--lilac);color:var(--accent)}
+.tone1 .symbol {background:var(--mint);color:var(--green)}
+.tone2 .symbol {background:light-dark(#e7f1ff,#1a3352);color:light-dark(#286fce,#81bcff)}
+.tone3 .symbol {background:light-dark(#fff2dd,#463320);color:var(--amber)}
+.st-key-welcome {
+ border:1px solid light-dark(#dedafa,#413964);border-radius:16px;
+ background:linear-gradient(110deg,light-dark(#f1efff,#252342),light-dark(#e5e4ff,#34305b));
+ position:relative;padding:1.65rem 36% 1.65rem 1.9rem!important;margin:.05rem 0 .35rem;min-height:196px
+}
+.st-key-welcome:after {content:"";position:absolute;right:2%;top:0;width:36%;height:100%;background:var(--art) no-repeat center/contain;pointer-events:none}
+.st-key-welcome p {max-width:460px;margin-bottom:.2rem;color:light-dark(#535977,#c3c6e4)}
+.st-key-welcome h2{font-size:1.55rem}
+.st-key-welcome button p{margin:0;color:inherit}
+.stApp :is(.st-key-recent,.st-key-status,[class*="st-key-panel"]) {padding:1.24rem!important;background:var(--card);border-radius:15px;border:1px solid var(--edge)}
+.stApp :is(.st-key-recent,.st-key-status) {gap:.45rem;min-height:272px}
+.system,.activity {display:flex;align-items:center;justify-content:space-between;gap:.8rem;font-size:.9rem;padding:.65rem 0;border-top:1px solid var(--edge)}
+.system b {font-size:.79rem;font-weight:600;display:flex;align-items:center;gap:.38rem}
+.good{color:var(--green)} .bad{color:var(--amber)}
+.system b:before {content:"";display:block;width:7px;height:7px;border-radius:100%;background:currentColor}
+.activity {justify-content:flex-start}
+.activity b {font-weight:550;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.activity small {display:block;color:var(--soft);margin-top:.25rem;font-size:.78rem}
+.activity .symbol {flex-shrink:0;width:36px;height:36px;font-size:1.2rem}
+.empty {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem;color:var(--soft);font-size:.9rem;min-height:184px;text-align:center}
+.empty b {font-size:.98rem;color:var(--ink);font-weight:600}
+.empty .symbol {background:none;color:var(--soft);font-size:1.7rem}
+.copy,.source,.muted,.question {overflow-wrap:anywhere;white-space:pre-wrap;font-size:.96rem;line-height:1.55}
+.muted {color:var(--soft);font-size:.84rem}
+.source {background:var(--card);border:1px solid var(--edge);border-left:3px solid var(--accent);border-radius:10px;padding:.8rem 1rem}
+.source b {display:block;margin-bottom:.3rem;color:var(--accent);font-weight:600;font-size:.82rem}
+.question {padding:.75rem 1rem;border-radius:12px;background:var(--lilac)}
+.stApp [data-testid="stChatMessage"] {background:var(--card)}
+.stApp [data-testid="stFileUploaderDropzone"] {border:1px dashed var(--accent);padding:1.5rem}
+.stApp [data-testid="stFileUploaderDropzone"]>div{min-width:0;overflow-wrap:anywhere}
+.stApp [data-testid="stTabs"] [role="tablist"]{overflow-x:auto}
+.stApp [data-testid="stTabs"] [role="tab"]{flex-shrink:0}
+.system b {flex-shrink:0}
+@media(max-width:380px) {
+ .stats {grid-template-columns:minmax(0,1fr)!important}
+ .stApp [data-testid="stFileUploaderDropzone"]{flex-wrap:wrap;padding:.75rem}
+ .system {flex-wrap:wrap}
+}
+@media(max-width:1380px) { .stat {padding:1rem;gap:.55rem} .stats {gap:.65rem} .stat .symbol {width:35px;height:35px} }
+@media(max-width:1150px) { .stats {grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:640px) {
+ .stMain .stMainBlockContainer {padding:3.5rem 1rem 2rem}
+ .st-key-welcome {padding:1.25rem!important;min-height:0}
+ .st-key-welcome:after{display:none}
+ .docrow .symbol {display:none}
+ .stat {display:block;padding:.9rem} .stat strong {font-size:1.45rem} .metriclabel{margin-top:.5rem;font-size:.82rem}
+ .stApp h1 {font-size:1.75rem}
+}

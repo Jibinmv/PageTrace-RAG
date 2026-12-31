@@ -1,115 +1,204 @@
-# PageTrace RAG
+# PageTrace – AI-Powered Document Intelligence & Research Assistant
 
-**Ask questions across PDFs and trace each answer back to the page.**
+![Python 3.12.8](docs/badges/python.svg) ![API FastAPI](docs/badges/api.svg) ![UI Streamlit](docs/badges/ui.svg) ![Search ChromaDB](docs/badges/search.svg) ![MiniLM ONNX](docs/badges/encoder.svg) ![Ollama Llama 3.2 1B](docs/badges/llm.svg)
 
-PageTrace is a local document research assistant built with Python, FastAPI, Streamlit, ChromaDB, and Ollama. It uses retrieval-augmented generation (RAG) to find relevant passages before drafting an answer. Readers can inspect the source text, check page numbers, and compare what different documents say.
+**Ask a question across PDFs and trace the answer back to the page.** PageTrace runs locally on a CPU, with no paid API key. Search a library, reopen a conversation, or compare two reports side by side. Each supported chat answer includes a passage you can check in the original file.
 
-[Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started) · [Try it](#try-it) · [Verification](#verification)
+[Getting started](#getting-started) · [Try it](#try-it) · [Features](#features) · [Architecture](#architecture) · [Verification](#verification) · [Documentation](#documentation)
 
-## Features
-
-| Task | What you can do |
-| --- | --- |
-| Manage documents | Upload multiple PDFs, check processing status, and remove files from the library. |
-| Ask follow-up questions | Continue a conversation and inspect the passages behind an answer. |
-| Summarize a report | Request an executive summary, section overview, or list of key points. |
-| Compare sources | Look for agreements, differences, and conflicting claims across selected PDFs. |
-| Prepare research notes | Organize findings, dates, definitions, and figures with source references. |
-| Evaluate retrieval | Review retrieval quality, answer grounding, and response time. |
-
-## Architecture
-
-The application separates document indexing from question answering. Once a PDF is indexed, subsequent questions can search its stored embeddings without processing the whole file again.
-
-```mermaid
-flowchart TD
-    UI["Streamlit interface"] --> API["FastAPI backend"]
-    API -->|Upload| PDF["PyMuPDF extraction and page-aware chunking"]
-    PDF --> EMB["MiniLM embeddings via ONNX"]
-    EMB --> DB[("ChromaDB")]
-    API -->|Question| Q["Embed query with MiniLM"]
-    Q --> DB
-    DB -->|Relevant passages| CTX["Build context with source and page metadata"]
-    CTX --> LLM["Local language model via Ollama"]
-    LLM --> ANS["Answer with source references"]
-    ANS --> UI
-    API <--> SQL[("SQLite metadata and chat history")]
-```
-
-### How citations work
-
-1. **Extract** text from each PDF while retaining the document identity and page number.
-2. **Index** smaller passages as vectors in ChromaDB alongside their source metadata.
-3. **Retrieve** passages related to the question and pass them to the local language model.
-4. **Review** the answer alongside the cited passages. A page reference helps locate the evidence. Check that the passage supports the specific claim.
+![PageTrace dashboard with the indexed library, question count, recent activity and live service status](docs/screenshots/dashboard.png)
 
 ## Getting started
 
-The original development environment used Windows 11, Python 3.12, and a CPU with 8 GB of system RAM. The lightweight model choice reflects that hardware. No paid inference API is required for the local workflow.
+The verified native setup uses **Windows 11, 64-bit CPython 3.12.8, PowerShell and Ollama**. The development laptop had an Intel Core i5-1155G7, 8 GB RAM and integrated graphics. The MiniLM build targets AVX2. Allow internet access for initial package and model downloads.
 
 ### 1. Prepare the environment
 
-Open PowerShell in the repository root. For a fresh checkout with a root-level `requirements.txt`, run the following commands.
+Open PowerShell in the **PageTrace-RAG** checkout. On the original development machine, `Set-Location C:\AI-Powered-Document-Intelligence` opens the same project. Start the Ollama desktop application and check the interpreter and model list.
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-### 2. Check local inference
-
-Start Ollama and inspect the installed models.
-
-```powershell
+py -3.12 --version
 ollama list
 ```
 
-For the Llama 3.2 1B configuration, download the model if it is missing and run a quick check.
+If `llama3.2:1b` is missing, download it once with `ollama pull llama3.2:1b`. The project [setup script](scripts/setup.ps1) creates the virtual environment, installs dependencies using the [Windows version constraints](requirements/windows-py312.lock) and verifies the [MiniLM files](scripts/download_minilm.py). It checks the exact Python patch version.
 
 ```powershell
-ollama pull llama3.2:1b
-ollama run llama3.2:1b "Reply with the word ready."
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ```
 
-Use the model tag configured in your checkout if it differs. Initial model downloads require an internet connection.
+### 2. Launch the two services
 
-### 3. Start the application
+In **terminal A**, start FastAPI and wait for startup to finish.
 
-Start FastAPI first, then launch Streamlit in a second terminal. Keep both services running while using the application. Open the local URL printed by Streamlit and check that the dashboard can reach the backend.
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-backend.ps1
+```
 
-<!-- Preserve the project's verified launch commands and configuration notes below this line when merging. -->
+In **terminal B**, from the same directory, start Streamlit.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-frontend.ps1
+```
+
+Open [PageTrace](http://127.0.0.1:8501) and check **Dashboard → System status**. FastAPI also serves a [storage health check](http://127.0.0.1:8000/health) and [interactive API documentation](http://127.0.0.1:8000/docs). These links point to your own computer.
+
+### 3. Verify the connection
+
+With both services running, use a third PowerShell terminal in the project root. The checker compares dashboard counts with the API in light and dark sessions.
+
+```powershell
+. .\scripts\activate.ps1
+python -m scripts.check_interface
+```
+
+Press **Ctrl+C** in the frontend and backend terminals to stop. For later sessions, start Ollama and repeat step 2. See the [installation guide](docs/installation.md) for ports, troubleshooting and backups.
 
 ## Try it
 
-Use two text-based PDFs covering the same topic, such as two editions of an annual report. Pick a figure you can verify manually before asking a question.
+Upload the synthetic [Juniper.pdf](docs/phase6-qa/Juniper.pdf) through **Documents → Upload and index**. In **AI Chat**, select that PDF and ask the following questions in one conversation.
 
-| Check | Example prompt | What to inspect |
-| --- | --- | --- |
-| Direct lookup | “What was the reported revenue for 2024? Cite the source page.” | Match the value, currency, and units to the original table. |
-| Follow-up | “How did that compare with the previous year?” | Check that the answer keeps the same metric and reporting period. |
-| Comparison | “Do both reports give the same figure for 2024? Cite each report separately.” | Check that each citation points to the correct file and page. |
-| Missing evidence | Ask for a figure from a year absent from both reports. | The assistant should explain that the documents provide insufficient evidence. |
+| Question | What to check |
+| --- | --- |
+| Where is Project Juniper located? | Silver Pine Observatory on physical page 2. |
+| When did it launch? | The follow-up refers to Juniper. Look for 17 September 2022 on page 3. |
+| Who is the director of Project Juniper? | The PDF names no director. Expect an insufficient-evidence response without a citation. |
+
+[![PageTrace conversation with two questions and their supporting PDF pages](docs/screenshots/chat.png)](docs/screenshots/chat.png)
+
+**Inspect a citation.** Toggle **Show retrieved chunks** below an answer to compare the quoted sentence with the ranked passages. Open the original PDF in Documents to check the surrounding text. PageTrace uses physical page numbers starting at one, which can differ from a report’s printed page labels.
+
+[![Expanded retrieval results distinguish cited evidence from other candidates](docs/screenshots/citations.png)](docs/screenshots/citations.png)
+
+For a second exercise, upload two editions of an annual report. Ask for a figure you can verify, then ask how it changed from the previous year. Use **Compare** to check both sources and **Research** to organize findings. Check the year, units and currency before treating different figures as a conflict.
+
+## Features
+
+| Workspace | What you can do |
+| --- | --- |
+| Dashboard | See live document, processing, chunk and question counts, recent activity and service status. |
+| Documents | Upload PDFs in batches, inspect metadata and text, extract dates, names, entities, definitions and statistics, download originals and remove files. |
+| AI Chat | Ask about one PDF or the library. Resume saved conversations and inspect ranked evidence and page citations. |
+| Summaries | Export full, section, executive or key-point summaries with supporting passages. |
+| Compare | Review similarities, differences and possible conflicts across two to eight PDFs. |
+| Research | Organize findings and missing evidence across up to eight PDFs. Export a cited Markdown report. |
+| Evaluation | Review saved benchmarks or test a labelled question against your own library. |
+
+### Screenshots
+
+The [full gallery](docs/screenshots/README.md) uses synthetic PDFs in a separate library. The evaluation view shows a saved 15-question benchmark. Select any image to view it at full size.
+
+| Document management | Full document summary |
+| --- | --- |
+| [![Four indexed documents and file controls](docs/screenshots/documents.png)](docs/screenshots/documents.png) | [![Extractive summary with page references](docs/screenshots/summary.png)](docs/screenshots/summary.png) |
+| **Comparison** | **Research notes** |
+| [![Conflicting percentages with both source pages](docs/screenshots/comparison.png)](docs/screenshots/comparison.png) | [![Research findings from two studies](docs/screenshots/research.png)](docs/screenshots/research.png) |
+
+[![Evaluation in dark mode with accuracy, retrieval, faithfulness and latency for the harder benchmark](docs/screenshots/evaluation.png)](docs/screenshots/evaluation.png)
+
+## Architecture
+
+Indexing happens once per upload. Later questions search the saved passages and their embeddings. SQLite holds the source text and page information. ChromaDB holds the vectors used for semantic search.
+
+```mermaid
+flowchart TD
+    UI["Streamlit · 8501"] <-->|Local HTTP| API["FastAPI · 8000"]
+    API -->|Upload PDF| PDF["PyMuPDF · extract and clean each page"]
+    PDF --> CH["Create overlapping chunks with page offsets"]
+    CH --> SQL[("SQLite · originals, text, FTS5 and history")]
+    CH --> EMB["MiniLM ONNX · 384 dimensions"]
+    EMB --> V[("ChromaDB · vectors and keys")]
+    API -->|Question| RAG["Retrieve and rank evidence"]
+    SQL -->|Keywords and history| RAG
+    V -->|Semantic matches| RAG
+    RAG -->|Selected sentences| LLM["Ollama · Llama 3.2 1B · 11434"]
+    LLM --> CHECK["Check selection and attach source metadata"]
+    CHECK --> API
+    CHECK -->|Save turn| SQL
+```
+
+### RAG workflow
+
+Retrieval-augmented generation (RAG) here is **extractive**. The model chooses a supplied sentence or declines. The server checks the choice and supplies the citation from stored metadata. A genuine quote can still be irrelevant.
+
+```mermaid
+flowchart TD
+    Q["Question and recent turns"] --> S["Resolve follow-up and document scope"]
+    S --> D["MiniLM query and Chroma cosine search"]
+    S --> K["SQLite FTS5 keyword search"]
+    D --> F["Fuse ranks and retain top k chunks"]
+    K --> F
+    F --> R["Rerank and filter candidate sentences"]
+    R --> G{"Usable evidence?"}
+    G -->|No| N["Insufficient evidence · no citation"]
+    G -->|Yes| M["Ollama selects a sentence or declines"]
+    M --> V{"Matches a supplied sentence?"}
+    V -->|No| N
+    V -->|Yes| A["Quote with PDF name and page"]
+    N --> T["Save turn and timings"]
+    A --> T
+```
+
+### Configuration
+
+| Setting | Default |
+| --- | --- |
+| Ollama | `llama3.2:1b` on loopback, CPU only, 4 threads, 2,048-token context, zero keep-alive |
+| Embeddings | MiniLM-L6-v2, quantized ONNX, 4 threads, batches of 8 |
+| Chunking | 200 tokens with 30 tokens of overlap, within each page |
+| Chat | Top 4 chunks, minimum similarity setting 0.36, 1,100-byte evidence budget, 3 recent turns |
+| PDF limits | 20 MiB, 300 pages, 2 million characters total, 100,000 per page, 5,000 chunks |
+
+See [model and retrieval settings](config.toml), [Streamlit settings](.streamlit/config.toml) and the [architecture guide](docs/architecture.md) for details.
 
 ## Verification
 
-The project verification report records a **114-test suite** and a **separate passing end-to-end workflow** using synthetic PDFs. The additional workflow produced a conversation transcript, response timings, and an independent citation audit. It was run separately from the suite.
+Run the regression suite with Ollama available and the interactive services stopped. It checks dependencies, code quality and tests using isolated libraries.
 
-### What to measure
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-phase6.ps1
+```
 
-- **Retrieval quality** — Does the expected passage appear among the top results?
-- **Answer grounding** — Does the cited text support every factual claim, including numbers and units?
-- **Latency** — How much time does retrieval take compared with local generation?
+### Recorded Windows runs
 
-### Known limitations
+| Evidence | Recorded outcome |
+| --- | --- |
+| [Phase 6 regression](docs/phase-6-results.md) | 114 passed in 288.29 s. |
+| [Separate PDF workflow](docs/phase6-qa/README.md) | One additional pass in 53.27 s. Four answers matched their PDF pages and two unsupported questions were declined. |
+| [Phase 7 combined suite](docs/phase-7-results.md) | 115 passed in 409.06 s, including real local inference. |
+| [PageTrace publication check](docs/publishing.md#local-verification) · 31 December 2026 | 115 passed in 400.37 s with zero failures, errors or skips. |
 
-- Browser rendering and manual file selection were outside the recorded verification run.
-- Scanned PDFs and personal documents were untested. Use PDFs with selectable text for the initial walkthrough.
-- A small local model can miss details in long documents or combine facts from different sources. Verify important claims against the cited pages.
+These runs overlap. The combined suite includes the earlier workflow. Inspect the [conversation transcript](docs/phase6-qa/transcript.json) and [independent citation audit](docs/phase6-qa/benchmark-audit.json).
 
-## Local data
+### Retrieval and answer quality
 
-Keep uploaded PDFs, generated vector indexes, SQLite databases, conversation logs, and local environment files out of version control. Use synthetic or openly shareable documents for public demos.
+| Archived synthetic dataset | Correct outcomes | Hit rate at 4¹ | Context precision | Context recall | Median response |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Main](evaluation/reports/benchmark-20261226-173054-828942.md) | 50/50 | 100% | 100% | 100% | 2.34 s |
+| [Harder](evaluation/reports/benchmark-20261226-173123-623203.md) | 12/15 | 100% | 75% | 80% | 1.87 s |
+
+¹ Hit rate counts answerable questions with relevant evidence among the first four results. On the harder set, retrieval found evidence but three answerable questions were declined. All 47 returned quotations across the two runs matched their original pages. These questions informed development and cannot establish accuracy on unseen documents.
+
+The benchmarks allowed 15 seconds of model reuse and included quick refusals. With normal model unloading, the [repeat CPU profile](docs/phase-6-results.md) measured median retrieval with evidence selection of **28.35 ms** and median in-process chat of **8.26 s** across three chat requests. System CPU reached 100% and available RAM dropped to 475 MiB. Keep one worker and run benchmarks separately from interactive sessions on 8 GB.
+
+## Local data and limitations
+
+- Use trusted PDFs with selectable text. Image-only scans require external OCR. English extraction patterns and conflict flags need human review.
+- The app stores PDF bytes, text, embeddings and conversation history locally. Anyone with access to the local API or files may be able to read them. Keep services on loopback. There is no built-in authentication or malware scanner.
+- Keep private PDFs, databases, credentials, caches, model weights and new evaluation reports out of Git. The only PDF fixtures intended for publication are Juniper and Orchid.
+- Native Windows is the tested deployment. The optional [Docker Compose setup](docs/docker.md) passed static configuration checks. Its build and runtime remain unverified.
+
+## Documentation
+
+| Start here | Contents |
+| --- | --- |
+| [Code guide](docs/code-guide.md) | File-by-file walkthrough of [backend](backend/), [frontend](frontend/), [scripts](scripts/), [tests](tests/) and [dependencies](requirements/). |
+| [HTTP API](docs/api.md) · [OpenAPI](docs/openapi.json) | Request formats, sample conversation and error handling. |
+| [Example research report](docs/example-research-report.md) · [Evaluation data](evaluation/) | Cited notes, synthetic corpus, question sets and historical reports. |
+| [Publication guide](docs/publishing.md) | Repository checks and the manual publishing procedure for `PageTrace-RAG`. |
 
 ## Author
 
 **Jibin M V** · B.Tech Computer Science and Engineering, MES College of Engineering
+
+No project license has been selected. Review dependency and model terms before redistribution.

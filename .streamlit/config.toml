@@ -1,0 +1,40 @@
+[server]
+address = "127.0.0.1"
+headless = true
+fileWatcherType = "none"
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "none"
+
+[theme]
+font = "sans serif"
+baseRadius = "0.65rem"
+buttonRadius = "0.6rem"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#5849D8"
+backgroundColor = "#F6F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#192137"
+borderColor = "#DFE3ED"
+
+[theme.light.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4FA"
+
+[theme.dark]
+primaryColor = "#9584FF"
+backgroundColor = "#10121C"
+secondaryBackgroundColor = "#1A1E2D"
+textColor = "#F2F3FA"
+borderColor = "#31384C"
+
+[theme.dark.sidebar]
+backgroundColor = "#171B29"
+secondaryBackgroundColor = "#22283A"

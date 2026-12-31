@@ -1,0 +1,3 @@
+-r requirements/base.txt
+-r requirements/frontend.txt
+-r requirements/dev.txt

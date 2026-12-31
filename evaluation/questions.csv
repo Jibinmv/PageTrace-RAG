@@ -1,0 +1,51 @@
+question,document,page,evidence,expected_answer
+When did the orchard trial begin?,Orchard.pdf,1,The orchard trial began on 12 March 2023.,12 March 2023
+Who led the orchard trial?,Orchard.pdf,1,The orchard trial was led by Mira Patel.,Mira Patel
+How much did the irrigation system reduce water use?,Orchard.pdf,2,The irrigation system reduced water use by 28 percent.,28 percent
+At what depth were the moisture sensors installed?,Orchard.pdf,2,Moisture sensors were installed at a depth of 15 centimeters.,15 centimeters
+How many apple trees did the orchard team sample?,Orchard.pdf,3,The orchard team sampled 48 apple trees.,48
+How was the orchard harvest stored?,Orchard.pdf,3,The orchard harvest was stored in refrigerated bins.,refrigerated bins
+What did the orchard team find about mulching?,Orchard.pdf,4,The orchard team found that mulching reduced soil erosion.,reduced soil erosion
+How often are the irrigation valves checked?,Orchard.pdf,4,Inspectors check the irrigation valves every three weeks.,every three weeks
+When did the electric bus service open?,Transit.pdf,1,The electric bus service opened on 6 July 2022.,6 July 2022
+How many electric vehicles are in the bus fleet?,Transit.pdf,1,The bus fleet contains 36 electric vehicles.,36
+Where is the charging depot located?,Transit.pdf,2,The charging depot is located at North Quay.,North Quay
+How long does a full battery charge take?,Transit.pdf,2,A full battery charge takes 95 minutes.,95 minutes
+How many passengers use the downtown route each day?,Transit.pdf,3,The downtown route carries 820 passengers per day.,820
+How much is the weekend bus fare?,Transit.pdf,3,The weekend bus fare is 4 dollars.,4 dollars
+How frequently do transit inspectors examine the brakes?,Transit.pdf,4,Transit inspectors examine the brakes every month.,every month
+Why did the bus operator introduce ramps?,Transit.pdf,4,The bus operator introduced ramps to improve wheelchair access.,improve wheelchair access
+Who directed the reef survey?,Reef.pdf,1,Marine biologist Leon Chen directed the reef survey.,Leon Chen
+When did the reef survey end?,Reef.pdf,1,The reef survey ended on 9 October 2021.,9 October 2021
+How many monitoring stations were used to measure coral cover?,Reef.pdf,2,Divers measured coral cover at 18 monitoring stations.,18
+When were the seawater samples collected?,Reef.pdf,2,The research vessel collected seawater samples at sunrise.,sunrise
+How much did average sea temperature rise?,Reef.pdf,3,Average sea temperature rose by 1.4 degrees Celsius.,1.4 degrees Celsius
+What percentage of colonies experienced coral bleaching?,Reef.pdf,3,Coral bleaching affected 23 percent of the colonies.,23 percent
+How did researchers track the movement of reef fish?,Reef.pdf,4,Underwater cameras tracked the movement of reef fish.,Underwater cameras
+What did the reef team recommend about boat traffic?,Reef.pdf,4,The reef team recommended restricting boat traffic near spawning sites.,restricting boat traffic
+When did the community library reopen?,Library.pdf,1,The community library reopened on 3 May 2024.,3 May 2024
+How many photographs does the library archive hold?,Library.pdf,1,The library archive holds 8400 photographs.,8400
+How long is the lending period for printed books?,Library.pdf,2,The lending period for printed books is 21 days.,21 days
+How many books can library members borrow at once?,Library.pdf,2,Library members can borrow six books at once.,six books
+Where does the digital preservation team store backup copies?,Library.pdf,3,The digital preservation team stores backup copies in Oslo.,Oslo
+When does the preservation team verify archive checksums?,Library.pdf,3,The preservation team verifies archive checksums every Friday.,Friday
+Why does the reading room use acoustic panels?,Library.pdf,4,The reading room uses acoustic panels to reduce noise.,reduce noise
+How much did the library increase its acquisitions budget?,Library.pdf,4,The library increased its annual acquisitions budget by 12 percent.,12 percent
+When did the wind farm begin operations?,Energy.pdf,1,The wind farm began operations in September 2020.,September 2020
+How many turbines does the wind farm operate?,Energy.pdf,1,The wind farm operates 24 turbines.,24
+How tall are the turbine towers?,Energy.pdf,2,The turbine towers are 86 meters tall.,86 meters
+When does the turbine maintenance contract expire?,Energy.pdf,2,The turbine maintenance contract expires on 30 June 2028.,30 June 2028
+What is the rated capacity of the solar array?,Energy.pdf,3,The solar array has a rated capacity of 750 kilowatts.,750 kilowatts
+Why do the solar panels face south?,Energy.pdf,3,The solar panels face south to maximize winter production.,maximize winter production
+Where is the battery storage facility located?,Energy.pdf,4,The battery storage facility is located in East Harbor.,East Harbor
+What did the energy audit recommend?,Energy.pdf,4,The energy audit recommended replacing inefficient pumps.,replacing inefficient pumps
+Who designed the orchard logo?,,,,
+What is the salary of the bus driver?,,,,
+How many sharks did the reef team tag?,,,,
+What is the name of the library architect?,,,,
+Which company manufactured the turbines?,,,,
+What is the population of Argentina?,,,,
+Who invented the telescope?,,,,
+When was the city airport built?,,,,
+How many astronauts visited the space station?,,,,
+What is the price of gold?,,,,

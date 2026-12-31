@@ -1,0 +1,35 @@
+# Local CPU settings. Ollama receives these limits per request.
+[ollama]
+base_url = "http://127.0.0.1:11434"
+model = "llama3.2:1b"
+num_ctx = 2048
+num_thread = 4
+num_gpu = 0
+num_batch = 64
+num_predict = 384
+keep_alive = 0
+timeout_seconds = 180
+
+[minilm]
+directory = "models/all-MiniLM-L6-v2"
+model = "model_quint8_avx2.onnx"
+tokenizer = "tokenizer.json"
+dimensions = 384
+max_length = 256
+threads = 4
+batch_size = 8
+
+[backend]
+max_upload_bytes = 20971520
+max_pages = 300
+max_text_chars = 2000000
+max_page_chars = 100000
+max_chunks = 5000
+chunk_tokens = 200
+overlap_tokens = 30
+
+[rag]
+top_k = 4
+min_similarity = 0.36
+context_bytes = 1100
+history_turns = 3

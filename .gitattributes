@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.pdf binary
+# The archived report uses Markdown's two-space line break.
+docs/phase-6-results.md whitespace=-blank-at-eol

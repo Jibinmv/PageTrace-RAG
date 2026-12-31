@@ -1,0 +1,17 @@
+# Direct runtime versions from the tested Windows environment.
+# Resolve platform-specific transitive dependencies in the Linux build.
+fastapi==0.168.5
+uvicorn==0.58.0
+python-multipart==0.0.37
+pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.29.0
+pypdf==7.4.2
+PyMuPDF==1.28.2
+chromadb==1.5.9
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+psutil==7.2.2
+streamlit==1.69.0
+plotly==6.9.0

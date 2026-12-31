@@ -1,0 +1,278 @@
+{
+  "completed": "2026-12-26T17:38:46.132426+05:30",
+  "ollama_version": "0.40.26",
+  "model": "llama3.2:1b",
+  "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+  "documents": {
+    "Orchid.pdf": {
+      "id": "220aff13-db0a-48c6-9a83-48e75490291c",
+      "filename": "Orchid.pdf",
+      "title": "Orchid field records",
+      "sha256": "0a5befeac29455e65a11d96fd6fe4fc87900d6082e9b9faae185d1d0711fe56c",
+      "size_bytes": 5888,
+      "created_at": "2026-12-26T12:08:02.233989Z",
+      "page_count": 3,
+      "chunk_count": 3,
+      "chunk_tokens": 200,
+      "overlap_tokens": 30,
+      "metadata": {
+        "format": "PDF 1.7",
+        "title": "Orchid field records",
+        "author": "Folio QA",
+        "subject": "",
+        "keywords": "",
+        "creator": "",
+        "producer": "",
+        "creationDate": "",
+        "modDate": "",
+        "trapped": "",
+        "encryption": null
+      }
+    },
+    "Juniper.pdf": {
+      "id": "8b32813a-1aca-4b1a-a337-30121b76eee1",
+      "filename": "Juniper.pdf",
+      "title": "Juniper field records",
+      "sha256": "00d3bdf31840530000483bf674e52f99ba0de70d7c0509f49f38778b1ed107ef",
+      "size_bytes": 5899,
+      "created_at": "2026-12-26T12:08:01.749909Z",
+      "page_count": 3,
+      "chunk_count": 3,
+      "chunk_tokens": 200,
+      "overlap_tokens": 30,
+      "metadata": {
+        "format": "PDF 1.7",
+        "title": "Juniper field records",
+        "author": "Folio QA",
+        "subject": "",
+        "keywords": "",
+        "creator": "",
+        "producer": "",
+        "creationDate": "",
+        "modDate": "",
+        "trapped": "",
+        "encryption": null
+      }
+    }
+  },
+  "counts": {
+    "documents": 2,
+    "processed": 2,
+    "chunks": 6,
+    "questions": 6
+  },
+  "threads": [
+    {
+      "id": "c0a34f4b-590c-45d9-acb1-8a73d3cc89d0",
+      "document_id": "220aff13-db0a-48c6-9a83-48e75490291c",
+      "created_at": "2026-12-26T12:08:35.194571Z",
+      "turns": 3
+    },
+    {
+      "id": "1849a074-f571-41b6-9839-00ed11e6753d",
+      "document_id": null,
+      "created_at": "2026-12-26T12:08:14.082397Z",
+      "turns": 3
+    }
+  ],
+  "transcript": [
+    {
+      "turn": {
+        "conversation_id": "1849a074-f571-41b6-9839-00ed11e6753d",
+        "created_at": "2026-12-26T12:08:14.082397Z",
+        "question": "Where is Project Juniper located?",
+        "answer": "Project Juniper is located at the Silver Pine Observatory. [Juniper.pdf, p. 2]",
+        "grounded": true,
+        "citations": [
+          {
+            "document_id": "8b32813a-1aca-4b1a-a337-30121b76eee1",
+            "filename": "Juniper.pdf",
+            "page_number": 2,
+            "chunk_id": "8b32813a-1aca-4b1a-a337-30121b76eee1:2",
+            "start_char": 36,
+            "end_char": 94,
+            "quote": "Project Juniper is located at the Silver Pine Observatory."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 53.29,
+          "generation_ms": 9721.25,
+          "total_ms": 9775.21,
+          "top_k": 4,
+          "retrieved": 4,
+          "evidence_count": 1
+        },
+        "retrieved_chunk_ids": [
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:2",
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:3",
+          "220aff13-db0a-48c6-9a83-48e75490291c:3",
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:1"
+        ]
+      },
+      "ollama_http_200": 1,
+      "cited_chunk_rank": 1,
+      "original_page_text": "FIELD RECORDS / JUNIPER. Station. Project Juniper is located at the Silver Pine Observatory. The eastern dome houses the weather instruments. Synthetic test document. Page 2 of 3.",
+      "unique_page_and_offsets_verified": true
+    },
+    {
+      "turn": {
+        "conversation_id": "1849a074-f571-41b6-9839-00ed11e6753d",
+        "created_at": "2026-12-26T12:08:25.435299Z",
+        "question": "When did it launch?",
+        "answer": "Project Juniper launched on 17 September 2022. [Juniper.pdf, p. 3]",
+        "grounded": true,
+        "citations": [
+          {
+            "document_id": "8b32813a-1aca-4b1a-a337-30121b76eee1",
+            "filename": "Juniper.pdf",
+            "page_number": 3,
+            "chunk_id": "8b32813a-1aca-4b1a-a337-30121b76eee1:3",
+            "start_char": 37,
+            "end_char": 83,
+            "quote": "Project Juniper launched on 17 September 2022."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 52.69,
+          "generation_ms": 6901.16,
+          "total_ms": 6957.89,
+          "top_k": 4,
+          "retrieved": 3,
+          "evidence_count": 1
+        },
+        "retrieved_chunk_ids": [
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:3",
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:2",
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:1"
+        ]
+      },
+      "ollama_http_200": 1,
+      "cited_chunk_rank": 1,
+      "original_page_text": "FIELD RECORDS / JUNIPER. Timeline. Project Juniper launched on 17 September 2022. The first survey covered twelve observation sites. Synthetic test document. Page 3 of 3.",
+      "unique_page_and_offsets_verified": true
+    },
+    {
+      "turn": {
+        "conversation_id": "1849a074-f571-41b6-9839-00ed11e6753d",
+        "created_at": "2026-12-26T12:08:26.506924Z",
+        "question": "Who is the director of Project Juniper?",
+        "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+        "grounded": false,
+        "citations": [],
+        "metrics": {
+          "retrieval_ms": 45.9,
+          "generation_ms": 0.0,
+          "total_ms": 49.1,
+          "top_k": 4,
+          "retrieved": 4,
+          "evidence_count": 0
+        },
+        "retrieved_chunk_ids": [
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:2",
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:3",
+          "8b32813a-1aca-4b1a-a337-30121b76eee1:1",
+          "220aff13-db0a-48c6-9a83-48e75490291c:1"
+        ]
+      },
+      "ollama_http_200": 0
+    },
+    {
+      "turn": {
+        "conversation_id": "c0a34f4b-590c-45d9-acb1-8a73d3cc89d0",
+        "created_at": "2026-12-26T12:08:35.194571Z",
+        "question": "Where is Project Orchid located?",
+        "answer": "Project Orchid is located at the Amber Ridge Observatory. [Orchid.pdf, p. 3]",
+        "grounded": true,
+        "citations": [
+          {
+            "document_id": "220aff13-db0a-48c6-9a83-48e75490291c",
+            "filename": "Orchid.pdf",
+            "page_number": 3,
+            "chunk_id": "220aff13-db0a-48c6-9a83-48e75490291c:3",
+            "start_char": 35,
+            "end_char": 92,
+            "quote": "Project Orchid is located at the Amber Ridge Observatory."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 39.31,
+          "generation_ms": 6630.62,
+          "total_ms": 6674.41,
+          "top_k": 4,
+          "retrieved": 3,
+          "evidence_count": 1
+        },
+        "retrieved_chunk_ids": [
+          "220aff13-db0a-48c6-9a83-48e75490291c:3",
+          "220aff13-db0a-48c6-9a83-48e75490291c:1",
+          "220aff13-db0a-48c6-9a83-48e75490291c:2"
+        ]
+      },
+      "ollama_http_200": 1,
+      "cited_chunk_rank": 1,
+      "original_page_text": "FIELD RECORDS / ORCHID. Station. Project Orchid is located at the Amber Ridge Observatory. The western dome houses the optical instruments. Synthetic test document. Page 3 of 3.",
+      "unique_page_and_offsets_verified": true
+    },
+    {
+      "turn": {
+        "conversation_id": "c0a34f4b-590c-45d9-acb1-8a73d3cc89d0",
+        "created_at": "2026-12-26T12:08:43.154439Z",
+        "question": "When did it launch?",
+        "answer": "Project Orchid launched on 9 February 2025. [Orchid.pdf, p. 1]",
+        "grounded": true,
+        "citations": [
+          {
+            "document_id": "220aff13-db0a-48c6-9a83-48e75490291c",
+            "filename": "Orchid.pdf",
+            "page_number": 1,
+            "chunk_id": "220aff13-db0a-48c6-9a83-48e75490291c:1",
+            "start_char": 36,
+            "end_char": 79,
+            "quote": "Project Orchid launched on 9 February 2025."
+          }
+        ],
+        "metrics": {
+          "retrieval_ms": 36.25,
+          "generation_ms": 6763.69,
+          "total_ms": 6804.86,
+          "top_k": 4,
+          "retrieved": 3,
+          "evidence_count": 1
+        },
+        "retrieved_chunk_ids": [
+          "220aff13-db0a-48c6-9a83-48e75490291c:1",
+          "220aff13-db0a-48c6-9a83-48e75490291c:3",
+          "220aff13-db0a-48c6-9a83-48e75490291c:2"
+        ]
+      },
+      "ollama_http_200": 1,
+      "cited_chunk_rank": 1,
+      "original_page_text": "FIELD RECORDS / ORCHID. Timeline. Project Orchid launched on 9 February 2025. The first survey covered six observation sites. Synthetic test document. Page 1 of 3.",
+      "unique_page_and_offsets_verified": true
+    },
+    {
+      "turn": {
+        "conversation_id": "c0a34f4b-590c-45d9-acb1-8a73d3cc89d0",
+        "created_at": "2026-12-26T12:08:44.390302Z",
+        "question": "Who is the director of Project Orchid?",
+        "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+        "grounded": false,
+        "citations": [],
+        "metrics": {
+          "retrieval_ms": 36.75,
+          "generation_ms": 0.0,
+          "total_ms": 41.59,
+          "top_k": 4,
+          "retrieved": 3,
+          "evidence_count": 0
+        },
+        "retrieved_chunk_ids": [
+          "220aff13-db0a-48c6-9a83-48e75490291c:1",
+          "220aff13-db0a-48c6-9a83-48e75490291c:3",
+          "220aff13-db0a-48c6-9a83-48e75490291c:2"
+        ]
+      },
+      "ollama_http_200": 0
+    }
+  ]
+}

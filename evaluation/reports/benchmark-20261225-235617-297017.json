@@ -1,0 +1,858 @@
+{
+  "model": "llama3.2:1b",
+  "top_k": 4,
+  "summary": {
+    "questions": 15,
+    "answerable": 10,
+    "answered": 7,
+    "hit_at_k": 1,
+    "mrr": 0.95,
+    "context_precision": 0.75,
+    "context_recall": 0.8,
+    "extractive_faithfulness": 1,
+    "answer_accuracy": 0.7,
+    "abstention_accuracy": 1,
+    "overall_accuracy": 0.8,
+    "median_latency_ms": 1578.59,
+    "p95_latency_ms": 7916.73,
+    "median_retrieval_ms": 42.23
+  },
+  "results": [
+    {
+      "question": "Who was responsible for leading the orchard experiment?",
+      "expected": "Mira Patel",
+      "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "faithful": null,
+      "correct": false,
+      "grounded": false,
+      "retrieval_ms": 26.53,
+      "generation_ms": 0.0,
+      "citations": [],
+      "retrieved": [
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 1,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:1"
+        },
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 3,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:3"
+        },
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 4,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:4"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 1,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:1"
+        }
+      ],
+      "context": [],
+      "references": [
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 1,
+          "evidence": "The orchard trial was led by Mira Patel."
+        }
+      ],
+      "latency_ms": 28.57
+    },
+    {
+      "question": "What was the reduction in water consumption?",
+      "expected": "28 percent",
+      "answer": "The irrigation system reduced water use by 28 percent. [Orchard.pdf, p. 2]",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithful": true,
+      "correct": true,
+      "grounded": true,
+      "retrieval_ms": 30.9,
+      "generation_ms": 7880.09,
+      "citations": [
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "filename": "Orchard.pdf",
+          "page_number": 2,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:2",
+          "start_char": 0,
+          "end_char": 54,
+          "quote": "The irrigation system reduced water use by 28 percent."
+        }
+      ],
+      "retrieved": [
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 2,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:2"
+        },
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 4,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:4"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 3,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:3"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 3,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:3"
+        }
+      ],
+      "context": [
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "filename": "Orchard.pdf",
+          "page_number": 2,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:2",
+          "start_char": 0,
+          "end_char": 54,
+          "quote": "The irrigation system reduced water use by 28 percent."
+        }
+      ],
+      "references": [
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 2,
+          "evidence": "The irrigation system reduced water use by 28 percent."
+        }
+      ],
+      "latency_ms": 7916.73
+    },
+    {
+      "question": "How many riders travel the downtown route daily?",
+      "expected": "820",
+      "answer": "The downtown route carries 820 passengers per day. [Transit.pdf, p. 3]",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithful": true,
+      "correct": true,
+      "grounded": true,
+      "retrieval_ms": 111.37,
+      "generation_ms": 2824.01,
+      "citations": [
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "filename": "Transit.pdf",
+          "page_number": 3,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:3",
+          "start_char": 0,
+          "end_char": 50,
+          "quote": "The downtown route carries 820 passengers per day."
+        }
+      ],
+      "retrieved": [
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 3,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:3"
+        },
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 1,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:1"
+        },
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 4,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:4"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 1,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:1"
+        }
+      ],
+      "context": [
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "filename": "Transit.pdf",
+          "page_number": 3,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:3",
+          "start_char": 0,
+          "end_char": 50,
+          "quote": "The downtown route carries 820 passengers per day."
+        }
+      ],
+      "references": [
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 3,
+          "evidence": "The downtown route carries 820 passengers per day."
+        }
+      ],
+      "latency_ms": 2939.77
+    },
+    {
+      "question": "Where do the buses recharge?",
+      "expected": "North Quay",
+      "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+      "rank": 2,
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "faithful": null,
+      "correct": false,
+      "grounded": false,
+      "retrieval_ms": 42.12,
+      "generation_ms": 0.0,
+      "citations": [],
+      "retrieved": [
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 1,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:1"
+        },
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 2,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:2"
+        },
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 3,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:3"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 4,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:4"
+        }
+      ],
+      "context": [],
+      "references": [
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 2,
+          "evidence": "The charging depot is located at North Quay."
+        }
+      ],
+      "latency_ms": 45.95
+    },
+    {
+      "question": "What fraction of coral colonies suffered bleaching?",
+      "expected": "23 percent",
+      "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithful": null,
+      "correct": false,
+      "grounded": false,
+      "retrieval_ms": 51.02,
+      "generation_ms": 1524.37,
+      "citations": [],
+      "retrieved": [
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 3,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:3"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 2,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:2"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 1,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:1"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 4,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:4"
+        }
+      ],
+      "context": [
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "filename": "Reef.pdf",
+          "page_number": 3,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:3",
+          "start_char": 53,
+          "end_char": 105,
+          "quote": "Coral bleaching affected 23 percent of\nthe colonies."
+        }
+      ],
+      "references": [
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 3,
+          "evidence": "Coral bleaching affected 23 percent of the colonies."
+        }
+      ],
+      "latency_ms": 1578.59
+    },
+    {
+      "question": "Who ran the study of the reef?",
+      "expected": "Leon Chen",
+      "answer": "Marine biologist Leon Chen directed the reef survey. [Reef.pdf, p. 1]",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "faithful": true,
+      "correct": true,
+      "grounded": true,
+      "retrieval_ms": 38.18,
+      "generation_ms": 2395.08,
+      "citations": [
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "filename": "Reef.pdf",
+          "page_number": 1,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:1",
+          "start_char": 0,
+          "end_char": 52,
+          "quote": "Marine biologist Leon Chen directed the reef survey."
+        }
+      ],
+      "retrieved": [
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 1,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:1"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 4,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:4"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 2,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:2"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 3,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:3"
+        }
+      ],
+      "context": [
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "filename": "Reef.pdf",
+          "page_number": 1,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:1",
+          "start_char": 0,
+          "end_char": 52,
+          "quote": "Marine biologist Leon Chen directed the reef survey."
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "filename": "Reef.pdf",
+          "page_number": 1,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:1",
+          "start_char": 53,
+          "end_char": 93,
+          "quote": "The reef survey ended on 9 October\n2021."
+        }
+      ],
+      "references": [
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 1,
+          "evidence": "Marine biologist Leon Chen directed the reef survey."
+        }
+      ],
+      "latency_ms": 2436.61
+    },
+    {
+      "question": "How long may I keep a printed book?",
+      "expected": "21 days",
+      "answer": "The lending period for printed books is 21 days. [Library.pdf, p. 2]",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithful": true,
+      "correct": true,
+      "grounded": true,
+      "retrieval_ms": 43.17,
+      "generation_ms": 2021.65,
+      "citations": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "filename": "Library.pdf",
+          "page_number": 2,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:2",
+          "start_char": 0,
+          "end_char": 48,
+          "quote": "The lending period for printed books is 21 days."
+        }
+      ],
+      "retrieved": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 2,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:2"
+        },
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 1,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:1"
+        },
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 3,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:3"
+        },
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 3,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:3"
+        }
+      ],
+      "context": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "filename": "Library.pdf",
+          "page_number": 2,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:2",
+          "start_char": 0,
+          "end_char": 48,
+          "quote": "The lending period for printed books is 21 days."
+        }
+      ],
+      "references": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 2,
+          "evidence": "The lending period for printed books is 21 days."
+        }
+      ],
+      "latency_ms": 2067.87
+    },
+    {
+      "question": "In which city are backup copies kept?",
+      "expected": "Oslo",
+      "answer": "The digital preservation team stores backup copies in Oslo. [Library.pdf, p. 3]",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithful": true,
+      "correct": true,
+      "grounded": true,
+      "retrieval_ms": 42.43,
+      "generation_ms": 2030.58,
+      "citations": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "filename": "Library.pdf",
+          "page_number": 3,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:3",
+          "start_char": 0,
+          "end_char": 59,
+          "quote": "The digital preservation team stores backup copies in Oslo."
+        }
+      ],
+      "retrieved": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 3,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:3"
+        },
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 1,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:1"
+        },
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 3,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:3"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 4,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:4"
+        }
+      ],
+      "context": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "filename": "Library.pdf",
+          "page_number": 3,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:3",
+          "start_char": 0,
+          "end_char": 59,
+          "quote": "The digital preservation team stores backup copies in Oslo."
+        }
+      ],
+      "references": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 3,
+          "evidence": "The digital preservation team stores backup copies in Oslo."
+        }
+      ],
+      "latency_ms": 2076.94
+    },
+    {
+      "question": "When will the maintenance agreement for the turbines run out?",
+      "expected": "30 June 2028",
+      "answer": "The turbine maintenance contract expires on 30 June 2028. [Energy.pdf, p. 2]",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithful": true,
+      "correct": true,
+      "grounded": true,
+      "retrieval_ms": 48.82,
+      "generation_ms": 2251.85,
+      "citations": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "filename": "Energy.pdf",
+          "page_number": 2,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:2",
+          "start_char": 39,
+          "end_char": 96,
+          "quote": "The turbine maintenance contract expires on 30 June\n2028."
+        }
+      ],
+      "retrieved": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 2,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:2"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 1,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:1"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 3,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:3"
+        },
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 1,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:1"
+        }
+      ],
+      "context": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "filename": "Energy.pdf",
+          "page_number": 2,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:2",
+          "start_char": 39,
+          "end_char": 96,
+          "quote": "The turbine maintenance contract expires on 30 June\n2028."
+        }
+      ],
+      "references": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 2,
+          "evidence": "The turbine maintenance contract expires on 30 June 2028."
+        }
+      ],
+      "latency_ms": 2304.27
+    },
+    {
+      "question": "How high are the towers at the wind farm?",
+      "expected": "86 meters",
+      "answer": "The turbine towers are 86 meters tall. [Energy.pdf, p. 2]",
+      "rank": 1,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithful": true,
+      "correct": true,
+      "grounded": true,
+      "retrieval_ms": 42.23,
+      "generation_ms": 1856.84,
+      "citations": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "filename": "Energy.pdf",
+          "page_number": 2,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:2",
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "The turbine towers are 86 meters tall."
+        }
+      ],
+      "retrieved": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 2,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:2"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 1,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:1"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 3,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:3"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 4,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:4"
+        }
+      ],
+      "context": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "filename": "Energy.pdf",
+          "page_number": 2,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:2",
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "The turbine towers are 86 meters tall."
+        }
+      ],
+      "references": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 2,
+          "evidence": "The turbine towers are 86 meters tall."
+        }
+      ],
+      "latency_ms": 1902.32
+    },
+    {
+      "question": "What was the cost of the orchard trial?",
+      "expected": null,
+      "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+      "rank": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "context_precision": null,
+      "context_recall": null,
+      "faithful": null,
+      "correct": true,
+      "grounded": false,
+      "retrieval_ms": 41.93,
+      "generation_ms": 0.0,
+      "citations": [],
+      "retrieved": [
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 1,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:1"
+        },
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 3,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:3"
+        },
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 4,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:4"
+        },
+        {
+          "document_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f",
+          "page_number": 2,
+          "chunk_id": "cf9d0628-87cc-4c4c-bb29-0675afd3858f:2"
+        }
+      ],
+      "context": [],
+      "references": [],
+      "latency_ms": 45.18
+    },
+    {
+      "question": "How often is the bus battery replaced?",
+      "expected": null,
+      "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+      "rank": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "context_precision": null,
+      "context_recall": null,
+      "faithful": null,
+      "correct": true,
+      "grounded": false,
+      "retrieval_ms": 37.38,
+      "generation_ms": 0.0,
+      "citations": [],
+      "retrieved": [
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 1,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:1"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 4,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:4"
+        },
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 3,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:3"
+        },
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 2,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:2"
+        }
+      ],
+      "context": [],
+      "references": [],
+      "latency_ms": 41.13
+    },
+    {
+      "question": "What did the reef survey say about plastic pollution?",
+      "expected": null,
+      "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+      "rank": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "context_precision": null,
+      "context_recall": null,
+      "faithful": null,
+      "correct": true,
+      "grounded": false,
+      "retrieval_ms": 45.48,
+      "generation_ms": 0.0,
+      "citations": [],
+      "retrieved": [
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 1,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:1"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 4,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:4"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 2,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:2"
+        },
+        {
+          "document_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d",
+          "page_number": 3,
+          "chunk_id": "d8caea98-e1ef-48eb-870a-408d1c393a6d:3"
+        }
+      ],
+      "context": [],
+      "references": [],
+      "latency_ms": 50.85
+    },
+    {
+      "question": "How many reading rooms are in the library?",
+      "expected": null,
+      "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+      "rank": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "context_precision": null,
+      "context_recall": null,
+      "faithful": null,
+      "correct": true,
+      "grounded": false,
+      "retrieval_ms": 48.93,
+      "generation_ms": 0.0,
+      "citations": [],
+      "retrieved": [
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 4,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:4"
+        },
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 2,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:2"
+        },
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 1,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:1"
+        },
+        {
+          "document_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c",
+          "page_number": 3,
+          "chunk_id": "63737b2d-c96f-48e3-a23a-426e3ff70c0c:3"
+        }
+      ],
+      "context": [],
+      "references": [],
+      "latency_ms": 52.3
+    },
+    {
+      "question": "What is the annual revenue of the wind farm?",
+      "expected": null,
+      "answer": "I couldn't find enough evidence in the selected documents to answer that question.",
+      "rank": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "context_precision": null,
+      "context_recall": null,
+      "faithful": null,
+      "correct": true,
+      "grounded": false,
+      "retrieval_ms": 40.1,
+      "generation_ms": 0.0,
+      "citations": [],
+      "retrieved": [
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 1,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:1"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 2,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:2"
+        },
+        {
+          "document_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4",
+          "page_number": 4,
+          "chunk_id": "161b74a4-2cda-42c9-ac39-01ec42c424e4:4"
+        },
+        {
+          "document_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8",
+          "page_number": 3,
+          "chunk_id": "000c75f6-732d-4d1f-8318-786f2eecb6d8:3"
+        }
+      ],
+      "context": [],
+      "references": [],
+      "latency_ms": 43.83
+    }
+  ],
+  "dataset": "holdout.csv",
+  "keep_alive_seconds": 15
+}

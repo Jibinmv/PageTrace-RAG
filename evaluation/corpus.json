@@ -1,0 +1,32 @@
+{
+  "Orchard.pdf": [
+    "The orchard trial began on 12 March 2023. The orchard trial was led by Mira Patel.",
+    "The irrigation system reduced water use by 28 percent. Moisture sensors were installed at a depth of 15 centimeters.",
+    "The orchard team sampled 48 apple trees. The orchard harvest was stored in refrigerated bins.",
+    "The orchard team found that mulching reduced soil erosion. Inspectors check the irrigation valves every three weeks."
+  ],
+  "Transit.pdf": [
+    "The electric bus service opened on 6 July 2022. The bus fleet contains 36 electric vehicles.",
+    "The charging depot is located at North Quay. A full battery charge takes 95 minutes.",
+    "The downtown route carries 820 passengers per day. The weekend bus fare is 4 dollars.",
+    "Transit inspectors examine the brakes every month. The bus operator introduced ramps to improve wheelchair access."
+  ],
+  "Reef.pdf": [
+    "Marine biologist Leon Chen directed the reef survey. The reef survey ended on 9 October 2021.",
+    "Divers measured coral cover at 18 monitoring stations. The research vessel collected seawater samples at sunrise.",
+    "Average sea temperature rose by 1.4 degrees Celsius. Coral bleaching affected 23 percent of the colonies.",
+    "Underwater cameras tracked the movement of reef fish. The reef team recommended restricting boat traffic near spawning sites."
+  ],
+  "Library.pdf": [
+    "The community library reopened on 3 May 2024. The library archive holds 8400 photographs.",
+    "The lending period for printed books is 21 days. Library members can borrow six books at once.",
+    "The digital preservation team stores backup copies in Oslo. The preservation team verifies archive checksums every Friday.",
+    "The reading room uses acoustic panels to reduce noise. The library increased its annual acquisitions budget by 12 percent."
+  ],
+  "Energy.pdf": [
+    "The wind farm began operations in September 2020. The wind farm operates 24 turbines.",
+    "The turbine towers are 86 meters tall. The turbine maintenance contract expires on 30 June 2028.",
+    "The solar array has a rated capacity of 750 kilowatts. The solar panels face south to maximize winter production.",
+    "The battery storage facility is located in East Harbor. The energy audit recommended replacing inefficient pumps."
+  ]
+}

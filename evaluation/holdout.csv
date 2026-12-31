@@ -1,0 +1,16 @@
+question,document,page,evidence,expected_answer
+Who was responsible for leading the orchard experiment?,Orchard.pdf,1,The orchard trial was led by Mira Patel.,Mira Patel
+What was the reduction in water consumption?,Orchard.pdf,2,The irrigation system reduced water use by 28 percent.,28 percent
+How many riders travel the downtown route daily?,Transit.pdf,3,The downtown route carries 820 passengers per day.,820
+Where do the buses recharge?,Transit.pdf,2,The charging depot is located at North Quay.,North Quay
+What fraction of coral colonies suffered bleaching?,Reef.pdf,3,Coral bleaching affected 23 percent of the colonies.,23 percent
+Who ran the study of the reef?,Reef.pdf,1,Marine biologist Leon Chen directed the reef survey.,Leon Chen
+How long may I keep a printed book?,Library.pdf,2,The lending period for printed books is 21 days.,21 days
+In which city are backup copies kept?,Library.pdf,3,The digital preservation team stores backup copies in Oslo.,Oslo
+When will the maintenance agreement for the turbines run out?,Energy.pdf,2,The turbine maintenance contract expires on 30 June 2028.,30 June 2028
+How high are the towers at the wind farm?,Energy.pdf,2,The turbine towers are 86 meters tall.,86 meters
+What was the cost of the orchard trial?,,,,
+How often is the bus battery replaced?,,,,
+What did the reef survey say about plastic pollution?,,,,
+How many reading rooms are in the library?,,,,
+What is the annual revenue of the wind farm?,,,,

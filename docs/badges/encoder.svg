@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="24" viewBox="0 0 106 24" role="img" aria-label="MiniLM ONNX">
+  <title>MiniLM ONNX</title>
+  <clipPath id="rounded"><rect width="106" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#rounded)">
+    <rect width="106" height="24" fill="#242b40"/>
+    <rect x="58" width="48" height="24" fill="#21678b"/>
+  </g>
+  <g font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle" fill="white">
+    <text x="29" y="16">MiniLM</text>
+    <text x="82" y="16" font-weight="bold">ONNX</text>
+  </g>
+</svg>
